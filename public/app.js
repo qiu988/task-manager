@@ -90,7 +90,17 @@ async function load() {
     const { items } = await getTasks(currentFilter === 'all' ? undefined : currentFilter);
     renderTasks(items);
   } catch (err) {
-    taskList.innerHTML = `<p class="empty">${err.message}</p>`;
+    taskList.innerHTML = '';
+    const tip = document.createElement('p');
+    tip.className = 'empty error';
+    tip.textContent = err.message;
+    taskList.appendChild(tip);
+
+    const retry = document.createElement('button');
+    retry.className = 'retry';
+    retry.textContent = '重新加载';
+    retry.addEventListener('click', load);
+    taskList.appendChild(retry);
   }
 }
 

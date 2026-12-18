@@ -310,6 +310,35 @@ body {
   padding: 40px 0;
 }
 
+/* 加载失败提示：保留后端返回的原始原因，允许长文本换行 */
+.empty.error {
+  color: #b91c1c;
+  padding: 24px 16px 8px;
+  line-height: 1.7;
+  word-break: break-word;
+  text-align: left;
+  font-size: 13px;
+}
+
+.retry {
+  display: block;
+  margin: 0 auto 24px;
+  padding: 8px 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--primary);
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.retry:hover {
+  border-color: var(--primary);
+  background: #eff6ff;
+}
+
 /* 底部 */
 .footer {
   text-align: center;
